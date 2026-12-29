@@ -1,0 +1,8 @@
+{
+  "name": "studioscale-ge",
+  "version": "0.1.1",
+  "private": true,
+  "description": "Bilingual architectural drawing tools",
+  "license": "MIT",
+  "scripts": { "test": "node tests.js" }
+}

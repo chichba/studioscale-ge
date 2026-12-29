@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free, bilingual architectural drawing scale calculator, sheet planner and scale bar generator.">
+<title>StudioScale GE — Architectural drawing tools</title>
+<link rel="stylesheet" href="styles.css">
+<script src="scales.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>StudioScale<span class="ge"> GE</span></span></div><div class="language" aria-label="Language"><button type="button" id="en" aria-pressed="true">EN</button><button type="button" id="ka" aria-pressed="false">ქარ</button></div></header>
+<main>
+<div class="intro">
+<div><p class="eyebrow" data-i="category">ARCHITECTURAL DRAWING TOOLS</p><h1 data-i="title">Get the scale right.</h1><p class="lead" data-i="lead">Convert dimensions, plan your drawing sheets and create scale bars — all in one place.</p></div>
+<div class="sample" aria-label="Example drawing scale"><span>1:100</span><div class="mini-rule"><i></i><i></i><i></i><i></i><i></i></div><div class="mini-label"><span>0</span><span>5 m</span></div></div>
+</div>
+<nav class="tabs" aria-label="Tools">
+<button class="tab active" type="button" data-panel="convert" aria-pressed="true"><span data-i="convertTab">Scale calculator</span></button>
+<button class="tab" type="button" data-panel="fit" aria-pressed="false"><span data-i="fitTab">Sheet planner</span></button>
+<button class="tab" type="button" data-panel="bar" aria-pressed="false"><span data-i="barTab">Scale bar</span></button>
+</nav>
+<section class="tool" id="convert">
+<div class="controls">
+<h2 data-i="convertHeading">Convert dimensions</h2>
+<p class="sub" data-i="convertSub">Work from real measurements or find the real size of a measured drawing.</p>
+<label for="direction" data-i="direction">Conversion direction</label>
+<select id="direction"><option value="realToPaper" data-i="realPaper">Real world → Drawing</option><option value="paperToReal" data-i="paperReal">Drawing → Real world</option></select>
+<div class="fields"><div><label for="amount" data-i="length">Length</label><input type="number" id="amount" value="10" min="0.0001" step="any"></div><div><label for="unit" data-i="unit">Unit</label><select id="unit"><option value="m">m</option><option value="cm">cm</option><option value="mm">mm</option></select></div></div>
+<div class="fields"><div><label for="ratio" data-i="scale">Scale 1 : n</label><input type="number" id="ratio" value="100" min="0.000001" step="any"></div><div><label for="outUnit" data-i="resultUnit">Result unit</label><select id="outUnit"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option></select></div></div>
+<div class="quick" aria-label="Common scales" id="quick"></div>
+</div>
+<div class="results" aria-live="polite">
+<p class="eyebrow" data-i="converted">CONVERTED LENGTH</p><div class="value" id="convertedValue"></div><p class="caption" id="formula"></p>
+<div class="measurement"><div class="dimline"><span id="measured"></span></div><div class="measure-body"><i></i><i></i><i></i><i></i></div><p data-i="notPhysical">Diagram for illustration only.</p></div>
+<button class="action" id="copy" type="button" data-i="copy">Copy result</button><div class="message" id="copyStatus" role="status"></div>
+</div>
+</section>
+<section class="tool" id="fit" hidden>
+<div class="controls">
+<h2 data-i="fitHeading">Find the right sheet scale</h2><p class="sub" data-i="fitSub">Enter the real bounding dimensions of your drawing, choose a sheet, and check its fit.</p>
+<div class="fields"><div><label for="widthM" data-i="width">Real width (m)</label><input id="widthM" type="number" min=".001" step="any" value="20"></div><div><label for="heightM" data-i="height">Real height (m)</label><input id="heightM" type="number" min=".001" step="any" value="12"></div></div>
+<div class="fields"><div><label for="paper" data-i="paper">Paper</label><select id="paper"><option>A0</option><option>A1</option><option>A2</option><option selected>A3</option><option>A4</option></select></div><div><label for="orientation" data-i="orientation">Orientation</label><select id="orientation"><option value="landscape" data-i="landscape">Landscape</option><option value="portrait" data-i="portrait">Portrait</option></select></div></div>
+<div class="fields"><div><label for="margin" data-i="margin">Margin per edge (mm)</label><input id="margin" type="number" min="0" step="any" value="15"></div><div><label for="sheetScale" data-i="testScale">Test scale 1 : n</label><input id="sheetScale" type="number" min="0.000001" step="any" value="100"></div></div>
+<p class="hint" data-i="fitHint">Allow extra space for dimensions, titles and any other sheet content.</p>
+</div>
+<div class="results fit-results" aria-live="polite">
+<p class="eyebrow" data-i="recommended">SUGGESTED SCALE</p><div class="value" id="recommendedValue"></div><p class="caption" id="fitDimensions"></p>
+<div class="sheet-wrap"><div class="sheet" id="sheet"><div id="innerPaper"><div id="drawingBox"></div></div></div></div>
+<div class="fit-footer"><div><strong id="fitStatus"></strong><p class="caption" id="fitSpace"></p></div><button class="action" id="useScale" type="button" data-i="useScale">Use suggestion</button></div>
+</div>
+</section>
+<section class="tool" id="bar" hidden>
+<div class="controls"><h2 data-i="barHeading">Generate a scale bar</h2><p class="sub" data-i="barSub">Create a vector scale bar for your architectural drawing at a specific scale.</p>
+<label for="barScale" data-i="scale">Scale 1 : n</label><input id="barScale" type="number" min="0.000001" step="any" value="100">
+<div class="fields"><div><label for="meters" data-i="distance">Real distance (m)</label><input id="meters" type="number" min=".001" step="any" value="10"></div><div><label for="segments" data-i="segments">Segments</label><select id="segments"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option><option>10</option></select></div></div>
+<p class="hint" data-i="barHint">The exported file uses millimetre dimensions. Import or print at 100%, then verify the bar length.</p>
+</div>
+<div class="results" aria-live="polite">
+<p class="eyebrow" data-i="physicalLength">EXPECTED PRINTED BAR LENGTH</p><div class="value" id="barValue"></div><p class="caption" id="barCaption"></p>
+<div class="bar-preview" id="barPreview"></div>
+<button class="action" id="downloadBar" type="button" data-i="download">Download vector (SVG)</button>
+</div></section>
+<footer><p data-i="footer">Made for students and designers. Runs locally in your browser without a sign-in. Drawing aid only; verify final print scale.</p><span>StudioScale GE · v0.1.1</span></footer>
+</main>
+</body>
+</html>
